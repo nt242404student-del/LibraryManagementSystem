@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>@ViewData["Title"] - Shelfwise Library</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MenaxhimiBibliotekes.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-header">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" asp-controller="Books" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>Shelfwise<span class="brand-light"> Library</span></span>
+            </a>
+            <div class="nav-links">
+                <a class="nav-link" asp-controller="Books" asp-action="Index">Collection</a>
+                <a class="nav-cta" asp-controller="Books" asp-action="Create"><span aria-hidden="true">+</span> Add a book</a>
+            </div>
+        </nav>
+    </header>
+    <main class="app-shell" role="main">
+            @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <span>© @DateTime.Now.Year Shelfwise Library</span>
+            <span>A little more room for every story.</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

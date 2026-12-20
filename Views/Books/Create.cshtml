@@ -1,0 +1,59 @@
+@model MenaxhimiBibliotekes.Models.Book
+
+@{
+    ViewData["Title"] = "Add a book";
+}
+
+<section class="form-page">
+    <a class="back-link" asp-action="Index">← Back to books</a>
+    <div class="form-card">
+        <p class="eyebrow">NEW ADDITION</p>
+        <h1>Add a book</h1>
+        <p class="page-lead">Enter the details below to add a title to your collection.</p>
+
+        <form asp-action="Create" method="post" class="book-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+            <div class="form-grid">
+                <div class="field-group field-span-two">
+                    <label asp-for="Title"></label>
+                    <input asp-for="Title" class="form-control" placeholder="e.g. The Great Gatsby" />
+                    <span asp-validation-for="Title" class="field-error"></span>
+                </div>
+                <div class="field-group">
+                    <label asp-for="Author"></label>
+                    <input asp-for="Author" class="form-control" placeholder="e.g. F. Scott Fitzgerald" />
+                    <span asp-validation-for="Author" class="field-error"></span>
+                </div>
+                <div class="field-group">
+                    <label asp-for="Category"></label>
+                    <input asp-for="Category" class="form-control" placeholder="e.g. Fiction" />
+                    <span asp-validation-for="Category" class="field-error"></span>
+                </div>
+                <div class="field-group">
+                    <label asp-for="PublicationYear"></label>
+                    <input asp-for="PublicationYear" class="form-control" type="number" min="1450" max="9999" />
+                    <span asp-validation-for="PublicationYear" class="field-error"></span>
+                </div>
+                <div class="field-group">
+                    <label asp-for="ISBN"></label>
+                    <input asp-for="ISBN" class="form-control" placeholder="10 or 13 characters, no spaces" />
+                    <span asp-validation-for="ISBN" class="field-error"></span>
+                </div>
+                <div class="field-group field-span-two">
+                    <label class="availability-toggle">
+                        <input asp-for="IsAvailable" />
+                        <span>Available for checkout</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-actions">
+                <a class="button button-quiet" asp-action="Index">Cancel</a>
+                <button type="submit" class="button button-primary">Add book</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

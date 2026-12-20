@@ -1,0 +1,32 @@
+@model MenaxhimiBibliotekes.Models.Book
+
+@{
+    ViewData["Title"] = "Book details";
+}
+
+<section class="form-page">
+    <a class="back-link" asp-action="Index">← Back to books</a>
+    <article class="detail-card">
+        <div class="detail-header">
+            <div>
+                <p class="eyebrow">BOOK DETAILS</p>
+                <h1>@Model.Title</h1>
+                <p class="page-lead">by @Model.Author</p>
+            </div>
+            <span class="status-pill @(Model.IsAvailable ? "status-available" : "status-unavailable")">
+                @(Model.IsAvailable ? "Available" : "Checked out")
+            </span>
+        </div>
+        <dl class="detail-list">
+            <div><dt>Author</dt><dd>@Model.Author</dd></div>
+            <div><dt>Category</dt><dd>@Model.Category</dd></div>
+            <div><dt>Publication year</dt><dd>@Model.PublicationYear</dd></div>
+            <div><dt>ISBN</dt><dd class="isbn-value">@Model.ISBN</dd></div>
+            <div><dt>Availability</dt><dd>@(Model.IsAvailable ? "Available for checkout" : "Currently checked out")</dd></div>
+        </dl>
+        <div class="form-actions">
+            <a class="button button-quiet" asp-action="Index">Back to books</a>
+            <a class="button button-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit book</a>
+        </div>
+    </article>
+</section>

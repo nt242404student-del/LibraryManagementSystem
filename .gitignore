@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+
+# IDE files
+.vs/
+*.user
+*.suo
+
+# Local SQLite database and write-ahead logs
+library.db
+library.db-shm
+library.db-wal

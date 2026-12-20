@@ -1,0 +1,25 @@
+@model MenaxhimiBibliotekes.Models.Book
+
+@{
+    ViewData["Title"] = "Delete book";
+}
+
+<section class="form-page">
+    <a class="back-link" asp-action="Index">← Back to books</a>
+    <article class="detail-card delete-card">
+        <p class="eyebrow eyebrow-danger">REMOVE FROM COLLECTION</p>
+        <h1>Delete this book?</h1>
+        <p class="page-lead">This will permanently remove the book from your library. This action cannot be undone.</p>
+
+        <div class="delete-book-summary">
+            <strong>@Model.Title</strong>
+            <span>by @Model.Author</span>
+            <span>@Model.Category · @Model.PublicationYear · ISBN @Model.ISBN</span>
+        </div>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions">
+            <button type="submit" class="button button-danger">Delete book</button>
+            <a class="button button-quiet" asp-action="Index">Cancel</a>
+        </form>
+    </article>
+</section>
